@@ -1,16 +1,48 @@
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+} from "react-router-dom";
+
+import FileUploadPage from "./pages/FileUploadPage";
+import NotFoundPage from "./pages/NotFoundPage";
+
 function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold text-slate-900">
-          File Upload System
-        </h1>
+    <BrowserRouter>
 
-        <p className="mt-2 text-slate-500">
-          Week 4 - File & Image Upload
-        </p>
-      </div>
-    </div>
+      <Routes>
+
+        {/* Default Route */}
+
+        <Route
+          path="/"
+          element={
+            <Navigate
+              to="/file-upload"
+              replace
+            />
+          }
+        />
+
+        {/* File Upload */}
+
+        <Route
+          path="/file-upload"
+          element={<FileUploadPage />}
+        />
+
+        {/* 404 */}
+
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
   );
 }
 
